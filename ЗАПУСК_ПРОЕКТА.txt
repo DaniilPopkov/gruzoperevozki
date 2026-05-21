@@ -1,0 +1,25 @@
+ПЕРВЫЙ ЗАПУСК
+
+
+cd C:\Users\kursk\OneDrive\Рабочий стол\haulhub
+python -m venv venv
+venv\Scripts\activate
+python manage.py migrate
+python manage.py createsuperuser
+pip freeze > requirements.txt
+pip install -r requirements.txt
+python manage.py runserver
+
+ЗАГРУЗКА ТЕСТОВЫХ ДАННЫХ
+
+cd C:\Users\kursk\OneDrive\Рабочий стол\haulhub
+venv\Scripts\activate
+python manage.py loaddata categories.json
+python manage.py loaddata services.json
+python manage.py loaddata reviews.json
+python manage.py loaddata posts.json
+python manage.py loaddata vehicles.json
+python manage.py loaddata cargo_types.json
+
+
+

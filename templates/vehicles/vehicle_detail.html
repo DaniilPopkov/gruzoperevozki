@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ vehicle.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Главная</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'vehicles:vehicle_list' %}">Автопарк</a></li>
+                    <li class="breadcrumb-item active">{{ vehicle.name }}</li>
+                </ol>
+            </nav>
+            
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                {% if vehicle.image %}
+                <img src="{{ vehicle.image.url }}" class="w-100" alt="{{ vehicle.name }}" style="height: 400px; object-fit: cover;">
+                {% else %}
+                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 400px;">
+                    <i class="bi bi-truck-front display-1 text-primary opacity-50"></i>
+                </div>
+                {% endif %}
+                
+                <div class="card-body p-4">
+                    <h1 class="display-5 fw-bold mb-3">{{ vehicle.name }}</h1>
+                    
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="bg-light rounded-3 p-3 text-center">
+                                <i class="bi bi-weight-scale fs-2 text-primary"></i>
+                                <div class="small text-muted">Грузоподъемность</div>
+                                <div class="fw-bold fs-4">{{ vehicle.capacity_kg|floatformat:0 }} кг</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="bg-light rounded-3 p-3 text-center">
+                                <i class="bi bi-box fs-2 text-primary"></i>
+                                <div class="small text-muted">Тип кузова</div>
+                                <div class="fw-bold fs-4">{{ vehicle.get_body_type_display }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="bg-light rounded-3 p-3 text-center">
+                                <i class="bi bi-cash-stack fs-2 text-primary"></i>
+                                <div class="small text-muted">Цена за км</div>
+                                <div class="fw-bold fs-4">{{ vehicle.price_per_km }} ₽</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if vehicle.description %}
+                    <h5 class="fw-bold mb-3">Описание</h5>
+                    <p>{{ vehicle.description }}</p>
+                    {% endif %}
+                    
+                    {% if vehicle.features %}
+                    <h5 class="fw-bold mb-3">Особенности</h5>
+                    <ul>
+                        {% for feature in vehicle.features|split:"," %}
+                        <li>{{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    
+                    {% if vehicle.suitable_cargo_types.all %}
+                    <h5 class="fw-bold mb-3">Подходит для перевозки</h5>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        {% for cargo in vehicle.suitable_cargo_types.all %}
+                        <span class="badge bg-primary px-3 py-2">
+                            <i class="bi bi-box me-1"></i>{{ cargo.name }}
+                            <small class="text-white-50 ms-1">(x{{ cargo.coefficient }})</small>
+                        </span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
+                        <a href="{% url 'calculator:calculator' %}?vehicle={{ vehicle.id }}" class="btn btn-primary btn-lg px-4">
+                            <i class="bi bi-calculator me-2"></i>Рассчитать стоимость
+                        </a>
+                        <a href="{% url 'order' %}" class="btn btn-outline-primary btn-lg px-4">
+                            <i class="bi bi-truck me-2"></i>Заказать перевозку
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

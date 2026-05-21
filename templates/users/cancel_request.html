@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Запрос отмены заказа #{{ order.id }} {% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-dark border-secondary">
+                <div class="card-header bg-danger text-white text-center">
+                    <h4 class="mb-0">Отмена заказа #{{ order.id }}</h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-white-50 mb-3">Вы уверены, что хотите отменить заказ?</p>
+                    
+                    <div class="bg-secondary p-3 rounded-3 mb-4">
+                        <p class="mb-1"><strong class="text-white">Маршрут:</strong> <span class="text-white-50">{{ order.from_city }} → {{ order.to_city }}</span></p>
+                        <p class="mb-1"><strong class="text-white">Вес:</strong> <span class="text-white-50">{{ order.cargo_weight|default:"—" }} кг</span></p>
+                        <p class="mb-0"><strong class="text-white">Услуга:</strong> <span class="text-white-50">{{ order.service.title|default:"Не выбрана" }}</span></p>
+                    </div>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label class="form-label text-white">Причина отмены:</label>
+                            <textarea name="reason" class="form-control bg-dark text-white border-secondary" rows="4" required placeholder="Опишите причину отмены заказа..."></textarea>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger py-2">
+                                <i class="bi bi-check-lg me-2"></i>Отправить запрос
+                            </button>
+                            <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-secondary py-2">
+                                <i class="bi bi-arrow-left me-2"></i>Вернуться
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,285 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if current_category %}
+        {{ current_category.name }} 
+    {% else %}
+        Блог и новости 
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Заголовок секции -->
+    <div class="text-center mb-5 fade-on-scroll">
+        <span class="badge bg-primary px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-newspaper me-2"></i>Блог и новости
+        </span>
+        <h1 class="display-4 fw-bold text-white mb-3">
+            {% if current_category %}
+                {{ current_category.name }}
+            {% else %}
+                Полезные статьи
+            {% endif %}
+        </h1>
+        <p class="lead text-white-50 mx-auto" style="max-width: 600px;">
+            {% if current_category %}
+                Все статьи из категории "{{ current_category.name }}"
+            {% else %}
+                Актуальные новости и полезные статьи о грузоперевозках
+            {% endif %}
+        </p>
+    </div>
+    
+    <!-- Фильтр по категориям -->
+    <div class="row justify-content-center mb-5 fade-on-scroll">
+        <div class="col-lg-8">
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="{% url 'post_list' %}" class="btn btn-sm {% if not current_category %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill">
+                    <i class="bi bi-grid-3x3-gap-fill me-1"></i> Все
+                </a>
+                {% for cat in categories %}
+                    <a href="{% url 'post_by_category' cat.slug %}" class="btn btn-sm {% if current_category and current_category.id == cat.id %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill">
+                        <i class="bi bi-folder me-1"></i> {{ cat.name }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Сетка статей -->
+    <div class="row g-4">
+        {% for post in posts %}
+            <div class="col-md-6 col-lg-4 fade-on-scroll">
+                <div class="blog-card h-100">
+                    <!-- Изображение - ОБЩЕЕ ФОТО ДЛЯ НОВОСТЕЙ БЕЗ КАРТИНКИ -->
+                    <div class="blog-card-image">
+                        {% if post.image %}
+                            <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                        {% else %}
+                            <img src="{% static 'images/blog-default.jpg' %}" alt="Новости грузоперевозок">
+                        {% endif %}
+                        <div class="blog-card-category">{{ post.category.name }}</div>
+                    </div>
+                    
+                    <div class="blog-card-content">
+                        <div class="blog-card-meta">
+                            <span><i class="bi bi-calendar3 me-1"></i>{{ post.created_at|date:"d.m.Y" }}</span>
+                            <span><i class="bi bi-eye me-1"></i>{{ post.views }} просмотров</span>
+                        </div>
+                        <h3 class="blog-card-title">{{ post.title }}</h3>
+                        <p class="blog-card-excerpt">{{ post.excerpt|default:post.content|truncatewords:18 }}</p>
+                        <a href="{{ post.get_absolute_url }}" class="blog-card-link">
+                            Читать статью <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center py-5">
+                <img src="{% static 'images/blog-default.jpg' %}" alt="Нет статей" height="100" class="opacity-50 mb-3">
+                <h4 class="mt-3 text-white">Статей пока нет</h4>
+                <p class="text-white-50 mb-4">Новости и статьи появятся soon</p>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Пагинация -->
+    {% if is_paginated %}
+        <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                            <i class="bi bi-chevron-left"></i> Назад
+                        </a>
+                    </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                    <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                            Вперед <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+</div>
+
+<style>
+.fade-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.fade-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.category-filter {
+    gap: 12px;
+}
+
+.category-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 40px;
+    color: #cccccc;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.category-btn:hover {
+    background: #2a2a2a;
+    color: #ffffff;
+    border-color: #444;
+}
+
+.category-btn.active {
+    background: #ffffff;
+    color: #0a0a0a;
+    border-color: #ffffff;
+}
+
+.blog-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-6px);
+    border-color: #444;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.blog-card-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background: #0d0d0d;
+}
+
+.blog-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.blog-card:hover .blog-card-image img {
+    transform: scale(1.03);
+}
+
+.blog-card-category {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: #ffffff;
+    color: #0a0a0a;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.blog-card-content {
+    padding: 1.5rem;
+}
+
+.blog-card-meta {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.blog-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    color: #ffffff;
+}
+
+.blog-card-excerpt {
+    color: #aaaaaa;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.blog-card-link {
+    display: inline-flex;
+    align-items: center;
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: gap 0.2s ease;
+}
+
+.blog-card-link:hover {
+    gap: 8px;
+    color: #ffffff;
+    opacity: 0.7;
+}
+
+.blog-card-link i {
+    transition: transform 0.2s ease;
+}
+
+.blog-card-link:hover i {
+    transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+    .category-btn {
+        padding: 6px 14px;
+        font-size: 0.8rem;
+    }
+    .blog-card-content {
+        padding: 1.2rem;
+    }
+    .blog-card-title {
+        font-size: 1rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.fade-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
+});
+</script>
+{% endblock %}

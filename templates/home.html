@@ -1,0 +1,594 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}"Грузоперевозки" - Профессиональная компания{% endblock %}
+
+{% block content %}
+<!-- Hero секция с большим фото грузовика на фоне -->
+<section class="hero-section position-relative">
+    <div class="hero-bg">
+        <img src="{% static 'images/hero-bg.jpg' %}" alt="Грузоперевозки">
+    </div>
+    <div class="hero-overlay"></div>
+    
+    <div class="container hero-content">
+        <div class="row align-items-center w-100">
+            <!-- ЛЕВАЯ КОЛОНКА: Текст и кнопки -->
+            <div class="col-lg-6">
+                <div class="mb-4">
+                    <span class="badge bg-primary px-3 py-2 rounded-pill">
+                        <i class="bi bi-star-fill me-2"></i>Лидер рынка грузоперевозок 2025
+                    </span>
+                </div>
+                <h1 class="display-3 fw-bold mb-4 text-white">
+                    Освободите время <br>для <span class="text-primary">бизнеса</span>
+                </h1>
+                <p class="lead mb-4 text-white-50">Мы возьмем на себя логистику: перевозим сборные грузы, негабарит, личные вещи. Все включено.</p>
+                <div class="d-flex flex-wrap gap-3 mb-5">
+                    <a href="/calculator/" class="btn btn-primary btn-lg">
+                        <i class="bi bi-calculator me-2"></i>Рассчитать стоимость
+                    </a>
+                    <a href="/order/" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-truck me-2"></i>Заказать перевозку
+                    </a>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-4">
+                        <div class="stat-item">
+                            <div class="stat-number">2+</div>
+                            <div class="stat-label">года на рынке</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-item">
+                            <div class="stat-number">5000+</div>
+                            <div class="stat-label">клиентов</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">единиц техники</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ПРАВАЯ КОЛОНКА: Быстрая заявка -->
+            <div class="col-lg-6">
+                <div class="card bg-dark border-0 shadow-lg">
+                    <div class="card-body p-4">
+                         <div class="text-center mb-4">
+                            <img src="{% static 'images/logo-icon.png' %}" alt="Грузовик" height="50" class="mb-3">
+                            <h3 class="mb-2 mt-2">Быстрая заявка</h3>
+                            <p class="text-muted">Заполните форму и мы свяжемся с вами через 5 минут</p>
+                        </div>
+                        <form method="post" action="{% url 'order' %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-secondary border-0">
+                                        <i class="bi bi-person"></i>
+                                    </span>
+                                    <input type="text" name="name" class="form-control bg-secondary border-0 text-white" placeholder="Ваше имя" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-secondary border-0">
+                                        <i class="bi bi-phone"></i>
+                                    </span>
+                                    <input type="tel" name="phone" class="form-control bg-secondary border-0 text-white" placeholder="+7 (999) 100-22-11" required>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-secondary border-0">
+                                            <i class="bi bi-geo-alt"></i>
+                                        </span>
+                                        <input type="text" name="from_city" class="form-control bg-secondary border-0 text-white" placeholder="Откуда" required>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-secondary border-0">
+                                            <i class="bi bi-geo-alt-fill"></i>
+                                        </span>
+                                        <input type="text" name="to_city" class="form-control bg-secondary border-0 text-white" placeholder="Куда" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-3">
+                                <i class="bi bi-send me-2"></i>Отправить заявку
+                            </button>
+                            <p class="text-center text-muted small mt-3 mb-0">
+                                <i class="bi bi-shield-check me-1"></i>Ваши данные в безопасности
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Наши преимущества -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary px-3 py-2 rounded-pill mb-3">
+                <i class="bi bi-star me-2"></i>Почему мы
+            </span>
+            <h2 class="display-5 fw-bold">Почему выбирают компанию <span class="text-primary">"Грузоперевозки"</span></h2>
+            <p class="lead text-muted">Мы предлагаем лучшие условия для вашего бизнеса</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <img src="{% static 'images/logo-icon.png' %}" alt="Грузовик" height="40" class="feature-icon-img mb-3">
+                    <h4 class="mt-3">Собственный автопарк</h4>
+                    <p class="text-muted">Более 50 единиц техники различных типов</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi bi-clock-history feature-icon"></i>
+                    <h4 class="mt-3">Точно в срок</h4>
+                    <p>Гарантия своевременной доставки</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi bi-shield-check feature-icon"></i>
+                    <h4 class="mt-3">Страхование грузов</h4>
+                    <p>100% защита вашего груза</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi bi-boxes feature-icon"></i>
+                    <h4 class="mt-3">Любые типы грузов</h4>
+                    <p>Сборные грузы, мясо, рыба, сыры и т.д.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi bi-piggy-bank feature-icon"></i>
+                    <h4 class="mt-3">Гибкие цены</h4>
+                    <p>Индивидуальный подход к каждому клиенту</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi bi-headset feature-icon"></i>
+                    <h4 class="mt-3">Поддержка Менеджеров и Операторов</h4>
+                    <p>Всегда на связи</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Наши услуги -->
+<section class="py-5 bg-dark">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary px-3 py-2 rounded-pill mb-3">
+                <i class="bi bi-grid me-2"></i>Наши услуги
+            </span>
+            <h2 class="display-5 fw-bold">Что мы <span class="text-primary">предлагаем</span></h2>
+            <p class="lead text-muted">Профессиональные решения для любых задач</p>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-image">
+                        {% if service.image %}
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                        {% else %}
+                        <div class="text-center py-5 bg-secondary">
+                            <i class="bi bi-box-seam display-1 text-white"></i>
+                        </div>
+                        {% endif %}
+                        <span class="service-badge">Популярное</span>
+                    </div>
+                    <div class="service-content p-4">
+                        <h5 class="fw-bold mb-2">{{ service.title }}</h5>
+                        <p class="small mb-3">{{ service.description|truncatewords:15 }}</p>
+                        <div class="price-tag mb-3">
+                            <span class="h3 fw-bold">{{ service.price }}</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="{{ service.get_absolute_url }}" class="btn btn-outline-primary flex-grow-1">
+                                <i class="bi bi-info-circle me-2"></i>Подробнее
+                            </a>
+                            <a href="{% url 'order' %}?service={{ service.id }}" class="btn btn-primary flex-grow-1">
+                                <i class="bi bi-truck me-2"></i>Заказать
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>Услуги временно не доступны</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'services:service_list' %}" class="btn btn-primary btn-lg px-5">
+                <i class="bi bi-grid me-2"></i>Все услуги
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Блок отзывов - ГРАДИЕНТНЫЙ ФОН -->
+<section class="py-5 gradient-bg">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary px-3 py-2 rounded-pill mb-3">
+                <i class="bi bi-chat-square-text me-2"></i>Отзывы
+            </span>
+            <h2 class="display-5 fw-bold">Что говорят <span class="text-primary">клиенты</span></h2>
+        </div>
+        
+        {% if reviews %}
+            <div class="row g-4">
+                {% for review in reviews %}
+                    <div class="col-md-4">
+                        <div class="testimonial-card">
+                            <div class="mb-3">
+                                {% for i in "12345"|make_list %}
+                                    {% if forloop.counter <= review.rating %}
+                                        <i class="bi bi-star-fill"></i>
+                                    {% else %}
+                                        <i class="bi bi-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <div class="mb-4">"{{ review.content|truncatewords:20 }}"</div>
+                            <div class="testimonial-author">
+                                <div class="testimonial-avatar">
+                                    {{ review.author_name|first|upper }}
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">{{ review.author_name }}</h6>
+                                    <small>
+                                        {% if review.service %}
+                                            {{ review.service.title }}
+                                        {% else %}
+                                            Клиент
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                            {% if review.response %}
+                                <div class="mt-3 pt-3 border-top border-secondary">
+                                    <small class="fw-bold">
+                                        <i class="bi bi-building me-1"></i>Ответ компании:
+                                    </small>
+                                    <p class="mb-0 small mt-1">{{ review.response|truncatewords:15 }}</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div class="text-center mt-5">
+                <div class="d-inline-flex align-items-center bg-dark rounded-pill px-4 py-2 mb-4">
+                    <span class="fs-5 me-2">
+                        {% for i in "12345"|make_list %}
+                            {% if forloop.counter <= avg_rating|floatformat:"0" %}
+                                <i class="bi bi-star-fill"></i>
+                            {% else %}
+                                <i class="bi bi-star"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </span>
+                    <span class="fw-bold me-2">{{ avg_rating|floatformat:1 }}</span>
+                    <span>/ 5 ({{ total_reviews }} отзывов)</span>
+                </div>
+                
+                <div>
+                    <a href="{% url 'reviews:review_list' %}" class="btn btn-outline-primary btn-lg px-4">
+                        <i class="bi bi-chat-square-text me-2"></i>Все отзывы
+                    </a>
+                    <a href="{% url 'reviews:review_create' %}" class="btn btn-primary btn-lg px-4 ms-2">
+                        <i class="bi bi-pencil-square me-2"></i>Написать отзыв
+                    </a>
+                </div>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-chat-square-text display-1 text-muted"></i>
+                <h4 class="mt-3">Пока нет отзывов</h4>
+                <p class="mb-4">Будьте первым, кто оставит отзыв о нашей работе!</p>
+                <a href="{% url 'reviews:review_create' %}" class="btn btn-primary btn-lg px-5">
+                    <i class="bi bi-pencil-square me-2"></i>Написать отзыв
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Калькулятор (ВНИЗУ, отдельная секция) -->
+<section class="py-5 bg-dark">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-4 mb-lg-0">
+                <span class="badge bg-primary px-3 py-2 rounded-pill mb-3">
+                    <i class="bi bi-calculator me-2"></i>Калькулятор
+                </span>
+                <h2 class="display-5 fw-bold">Рассчитайте стоимость перевозки</h2>
+                <p class="lead text-muted">Узнайте примерную стоимость перевозки за 1 минуту</p>
+                <ul class="list-unstyled">
+                    <li class="mb-3 d-flex align-items-center">
+                        <span class="bg-primary text-dark rounded-circle p-1 me-3">
+                            <i class="bi bi-check-lg"></i>
+                        </span>
+                        Точный расчет по расстоянию и весу
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <span class="bg-primary text-dark rounded-circle p-1 me-3">
+                            <i class="bi bi-check-lg"></i>
+                        </span>
+                        Выбор типа транспорта
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <span class="bg-primary text-dark rounded-circle p-1 me-3">
+                            <i class="bi bi-check-lg"></i>
+                        </span>
+                        Учет коэффициента груза
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <span class="bg-primary text-dark rounded-circle p-1 me-3">
+                            <i class="bi bi-check-lg"></i>
+                        </span>
+                        Мгновенный результат
+                    </li>
+                </ul>
+            </div>
+            <div class="col-lg-7">
+                <div class="calculator-card">
+                    <div class="calculator-header">
+                        <h4 class="mb-0">Параметры перевозки</h4>
+                    </div>
+                    <div class="p-4">
+                        <form method="get" action="/calculator/">
+                            <div class="row">
+                                
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary w-100 py-3">
+                                        <i class="bi bi-calculator me-2"></i>Рассчитать стоимость
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Блог - ГРАДИЕНТНЫЙ ФОН -->
+<section class="py-5 gradient-bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary px-3 py-2 rounded-pill mb-3">
+                <i class="bi bi-newspaper me-2"></i>Блог
+            </span>
+            <h2 class="display-5 fw-bold">Полезные <span class="text-primary">статьи и новости</span></h2>
+        </div>
+        <div class="row g-4">
+            {% for post in posts %}
+            <div class="col-md-4">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        {% if post.image %}
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                        {% else %}
+                        <div class="blog-image-placeholder text-center py-5 bg-secondary">
+                            <span class="display-4">📄</span>
+                        </div>
+                        {% endif %}
+                        <span class="blog-category">{{ post.category.name }}</span>
+                    </div>
+                    <div class="blog-content p-4">
+                        <div class="blog-meta d-flex align-items-center small mb-2">
+                            <i class="bi bi-calendar me-2"></i>{{ post.created_at|date:"d.m.Y" }}
+                        </div>
+                        <h5 class="blog-title fw-bold mb-3">{{ post.title }}</h5>
+                        <p class="blog-excerpt small mb-3">{{ post.excerpt|truncatewords:15 }}</p>
+                        <a href="{{ post.get_absolute_url }}" class="p-0">
+                            Читать далее <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>Новости временно отсутствуют</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="/blog/" class="btn btn-primary btn-lg px-5">
+                <i class="bi bi-newspaper me-2"></i>Все статьи
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA секция с изображением рукопожатия на весь фон -->
+<section class="hero-section position-relative" style="min-height: 60vh;">
+    <div class="hero-bg">
+        <img src="{% static 'images/ggg.jpg' %}" alt="Сотрудничество">
+    </div>
+    <div class="hero-overlay" style="background: linear-gradient(135deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.5) 100%);"></div>
+    
+    <div class="container hero-content" style="min-height: 60vh;">
+        <div class="row justify-content-center text-center w-100">
+            <div class="col-lg-8">
+                <div class="mb-4">
+                    <span class="badge bg-primary px-3 py-2 rounded-pill">
+                        <i class="bi bi-star-fill me-2"></i>Сотрудничество
+                    </span>
+                </div>
+                <h1 class="display-3 fw-bold mb-4 text-white">
+                    Готовы начать <span class="text-primary">сотрудничество?</span>
+                </h1>
+                <p class="lead mb-5 text-white-50">Оставьте заявку прямо сейчас и получите индивидуальный расчет</p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center">
+                    <a href="/order/" class="btn btn-primary btn-lg">
+                        <i class="bi bi-check-circle me-2"></i>Оставить заявку
+                    </a>
+                    <a href="/contacts/" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-telephone me-2"></i>Связаться с нами
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Нам доверяют -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary px-3 py-2 rounded-pill mb-3">
+                <i class="bi bi-building me-2"></i>Наши партнеры
+            </span>
+            <h2 class="display-5 fw-bold">Нам <span class="text-primary">доверяют</span></h2>
+            <p class="lead text-muted">Ведущие компании выбирают "Грузоперевозки" для своих перевозок</p>
+        </div>
+        
+        <div class="row justify-content-center align-items-center g-4">
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="partner-card text-center p-4">
+                    <div class="partner-icon mb-3">
+                        <img src="{% static 'images/icon-apple.png' %}" alt="Иконка" height="40">
+                    </div>
+                    <h6 class="fw-bold mb-1">СадыПридонья</h6>
+                    <small>Фрукты</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="partner-card text-center p-4">
+                    <div class="partner-icon mb-3">
+                        <img src="{% static 'images/icon-milk.png' %}" alt="Иконка" height="40">
+                    </div>
+                    <h6 class="fw-bold mb-1">Вкуснатеево</h6>
+                    <small>Молочные напитки</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="partner-card text-center p-4">
+                    <div class="partner-icon mb-3">
+                        <img src="{% static 'images/icon-grocery.png' %}" alt="Иконка" height="40">
+                    </div>
+                    <h6 class="fw-bold mb-1">ПродуктМаркет</h6>
+                    <small>Ритейл</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="partner-card text-center p-4">
+                    <div class="partner-icon mb-3">
+                        <img src="{% static 'images/icon-fish.png' %}" alt="Иконка" height="40">
+                    </div>
+                    <h6 class="fw-bold mb-1">РыбСельхоз</h6>
+                    <small>Рыба</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="partner-card text-center p-4">
+                    <div class="partner-icon mb-3">
+                        <img src="{% static 'images/icon-wine.png' %}" alt="Иконка" height="40">
+                    </div>
+                    <h6 class="fw-bold mb-1">ВинТрейд</h6>
+                    <small>Алкогольные напитки</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="partner-card text-center p-4">
+                    <div class="partner-icon mb-3">
+                        <img src="{% static 'images/icon-meat.png' %}" alt="Иконка" height="40">
+                    </div>
+                    <h6 class="fw-bold mb-1">Мираторг</h6>
+                    <small>Мясные изделия</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <div class="d-inline-flex align-items-center gap-3 bg-dark rounded-pill px-5 py-3">
+                <div class="text-start">
+                    <span class="h3 fw-bold mb-0">500+</span>
+                    <p class="small mb-0">довольных партнеров</p>
+                </div>
+                <div class="vr"></div>
+                <div class="text-start">
+                    <span class="h3 fw-bold mb-0">50+</span>
+                    <p class="small mb-0">городов России</p>
+                </div>
+                <div class="vr"></div>
+                <div class="text-start">
+                    <span class="h3 fw-bold mb-0">2+</span>
+                    <p class="small mb-0">года на рынке</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Только уникальные стили для home.html (которых нет в custom.css) */
+.hero-overlay {
+    background: linear-gradient(135deg, rgba(10,10,10,0.60) 0%, rgba(20,20,20,0.6) 100%);
+}
+
+/* Плавное появление элементов (если нужно переопределить) */
+.feature-card,
+.service-card,
+.testimonial-card,
+.blog-card,
+.partner-card {
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+.feature-card:nth-child(1) { animation-delay: 0.05s; }
+.feature-card:nth-child(2) { animation-delay: 0.1s; }
+.feature-card:nth-child(3) { animation-delay: 0.15s; }
+.feature-card:nth-child(4) { animation-delay: 0.2s; }
+.feature-card:nth-child(5) { animation-delay: 0.25s; }
+.feature-card:nth-child(6) { animation-delay: 0.3s; }
+
+.service-card:nth-child(1) { animation-delay: 0.05s; }
+.service-card:nth-child(2) { animation-delay: 0.1s; }
+.service-card:nth-child(3) { animation-delay: 0.15s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .feature-card:hover,
+    .service-card:hover {
+        transform: translateY(-5px);
+    }
+}
+</style>
+{% endblock %}

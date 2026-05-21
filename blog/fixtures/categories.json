@@ -1,0 +1,42 @@
+[
+{
+    "model": "blog.category",
+    "pk": 1,
+    "fields": {
+        "name": "Новости компании",
+        "slug": "novosti-kompanii"
+    }
+},
+{
+    "model": "blog.category",
+    "pk": 2,
+    "fields": {
+        "name": "Советы по перевозкам",
+        "slug": "sovety-po-perevozkam"
+    }
+},
+{
+    "model": "blog.category",
+    "pk": 3,
+    "fields": {
+        "name": "Типы грузов",
+        "slug": "tipy-gruzov"
+    }
+},
+{
+    "model": "blog.category",
+    "pk": 4,
+    "fields": {
+        "name": "Законодательство",
+        "slug": "zakonodatelstvo"
+    }
+},
+{
+    "model": "blog.category",
+    "pk": 5,
+    "fields": {
+        "name": "Технологии",
+        "slug": "tehnologii"
+    }
+}
+]

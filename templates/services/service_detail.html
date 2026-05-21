@@ -1,0 +1,463 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ service.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb" class="mb-4 fade-on-scroll">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" class="text-white-50">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'services:service_list' %}" class="text-white-50">Услуги</a></li>
+            <li class="breadcrumb-item active text-white">{{ service.title|truncatechars:40 }}</li>
+        </ol>
+    </nav>
+    
+    <div class="row g-5">
+        <!-- Левая колонка - основной контент -->
+        <div class="col-lg-7">
+            <div class="service-detail-card fade-on-scroll">
+                <!-- Изображение -->
+                {% if service.image %}
+                    <div class="service-detail-image">
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                    </div>
+                {% endif %}
+                
+                <!-- Заголовок -->
+                <div class="service-detail-header">
+                    {% if service.is_popular %}
+                        <span class="popular-badge">
+                            <i class="bi bi-star-fill me-1"></i> Популярная услуга
+                        </span>
+                    {% endif %}
+                    <h1 class="service-detail-title">{{ service.title }}</h1>
+                    <p class="service-detail-lead">{{ service.description }}</p>
+                </div>
+                
+                <!-- Описание -->
+                <div class="service-detail-content">
+                    <h3>Описание услуги</h3>
+                    <div class="content-text">
+                        {{ service.full_description|linebreaks|default:service.description|linebreaks }}
+                    </div>
+                </div>
+                
+                <!-- Типы грузов (если есть) -->
+                {% if cargo_types %}
+                    <div class="service-detail-cargo">
+                        <h3>Типы грузов</h3>
+                        <div class="cargo-tags-list">
+                            {% for cargo in cargo_types %}
+                                <div class="cargo-tag-item">
+                                    <div class="cargo-tag-name">{{ cargo.name }}</div>
+                                    <div class="cargo-tag-coefficient">x{{ cargo.coefficient }}</div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Правая колонка - кнопки и транспорт -->
+        <div class="col-lg-5">
+            <div class="service-sidebar fade-on-scroll">
+                <!-- Кнопки действий -->
+                <div class="sidebar-card action-card">
+                    <div class="sidebar-card-body">
+                        <h4 class="text-white mb-3">Готовы заказать?</h4>
+                        <p class="text-white-50 small mb-4">Оставьте заявку, и мы свяжемся с вами в течение 15 минут</p>
+                        <div class="d-grid gap-3">
+                            <a href="{% url 'order' %}?service={{ service.id }}" class="btn btn-primary btn-lg py-3">
+                                <i class="bi bi-send me-2"></i>Заказать услугу
+                            </a>
+                            <a href="{% url 'calculator:calculator' %}?service={{ service.id }}" class="btn btn-outline-primary btn-lg py-3">
+                                <i class="bi bi-calculator me-2"></i>Рассчитать стоимость
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Преимущества -->
+                <div class="sidebar-card">
+                    <div class="sidebar-card-header">
+                        <i class="bi bi-gem"></i> Почему выбирают нас
+                    </div>
+                    <div class="sidebar-card-body">
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-lg"></i> Профессиональные водители с опытом 5+ лет</li>
+                            <li><i class="bi bi-check-lg"></i> Страхование груза на 100% стоимости</li>
+                            <li><i class="bi bi-check-lg"></i> Онлайн-отслеживание в реальном времени</li>
+                            <li><i class="bi bi-check-lg"></i> Фиксированные цены без скрытых платежей</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Рекомендуемый транспорт -->
+                {% if recommended_vehicles %}
+                    <div class="sidebar-card">
+                        <div class="sidebar-card-header">
+                            <i class="bi bi-truck-front"></i> Рекомендуемый транспорт
+                        </div>
+                        <div class="sidebar-card-body p-0">
+                            <div class="vehicle-list">
+                                {% for v in recommended_vehicles %}
+                                    <div class="vehicle-item">
+                                        <div class="vehicle-icon">
+                                            <i class="bi bi-truck"></i>
+                                        </div>
+                                        <div class="vehicle-info">
+                                            <div class="vehicle-name">{{ v.name }}</div>
+                                            <div class="vehicle-specs">{{ v.capacity_kg }} кг · {{ v.get_body_type_display }}</div>
+                                            <div class="vehicle-price">{{ v.price_per_km }} ₽/км</div>
+                                        </div>
+                                        <a href="{% url 'order' %}?vehicle={{ v.id }}" class="vehicle-order-btn" title="Заказать">
+                                            <i class="bi bi-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Анимация при скролле */
+.fade-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.fade-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Основная карточка услуги */
+.service-detail-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.service-detail-image {
+    height: 280px;
+    overflow: hidden;
+}
+
+.service-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.service-detail-header {
+    padding: 1.8rem 2rem 1rem;
+}
+
+.popular-badge {
+    display: inline-block;
+    background: #ffffff;
+    color: #0a0a0a;
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.service-detail-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.service-detail-lead {
+    font-size: 1rem;
+    color: #bbbbbb;
+    line-height: 1.6;
+}
+
+.service-detail-content {
+    padding: 0 2rem 1.5rem;
+}
+
+.service-detail-content h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.content-text {
+    color: #cccccc;
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+/* Типы грузов */
+.service-detail-cargo {
+    padding: 0 2rem 2rem;
+    border-top: 1px solid #2a2a2a;
+    margin-top: 0.5rem;
+}
+
+.service-detail-cargo h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 1.5rem 0 1rem;
+}
+
+.cargo-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cargo-tag-item {
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 0.8rem 1.2rem;
+    min-width: 100px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.cargo-tag-item:hover {
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.cargo-tag-name {
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.cargo-tag-coefficient {
+    font-size: 0.7rem;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* Sidebar */
+.service-sidebar {
+    position: sticky;
+    top: 100px;
+}
+
+.sidebar-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.sidebar-card-header {
+    background: #0d0d0d;
+    padding: 1rem 1.2rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 0.9rem;
+}
+
+.sidebar-card-header i {
+    margin-right: 8px;
+}
+
+.sidebar-card-body {
+    padding: 1.2rem;
+}
+
+.action-card {
+    background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+    border: 1px solid #333;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.feature-list li {
+    padding: 8px 0;
+    color: #cccccc;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature-list li i {
+    color: #ffffff;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* Транспорт */
+.vehicle-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.vehicle-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem;
+    border-bottom: 1px solid #2a2a2a;
+    transition: background 0.3s ease;
+    position: relative;
+}
+
+.vehicle-item:hover {
+    background: #0d0d0d;
+}
+
+.vehicle-icon {
+    width: 45px;
+    height: 45px;
+    background: #0d0d0d;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.vehicle-icon i {
+    font-size: 1.3rem;
+    color: #ffffff;
+}
+
+.vehicle-info {
+    flex-grow: 1;
+}
+
+.vehicle-name {
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.vehicle-specs {
+    font-size: 0.7rem;
+    color: #888;
+}
+
+.vehicle-price {
+    font-size: 0.75rem;
+    color: #ffffff;
+    margin-top: 3px;
+}
+
+.vehicle-order-btn {
+    width: 32px;
+    height: 32px;
+    background: #0d0d0d;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.vehicle-order-btn:hover {
+    background: #ffffff;
+    color: #0a0a0a;
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+    .service-sidebar {
+        position: static;
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .service-detail-image {
+        height: 200px;
+    }
+    
+    .service-detail-header {
+        padding: 1.2rem;
+    }
+    
+    .service-detail-title {
+        font-size: 1.5rem;
+    }
+    
+    .service-detail-content {
+        padding: 0 1.2rem 1.2rem;
+    }
+    
+    .service-detail-cargo {
+        padding: 0 1.2rem 1.2rem;
+    }
+    
+    .cargo-tag-item {
+        padding: 0.6rem 1rem;
+        min-width: 80px;
+    }
+    
+    .cargo-tag-name {
+        font-size: 0.8rem;
+    }
+    
+    .btn-lg {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -30px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.fade-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
+    
+    // Показываем элементы, которые уже видны
+    setTimeout(() => {
+        document.querySelectorAll('.fade-on-scroll').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 50) {
+                el.classList.add('visible');
+            }
+        });
+    }, 100);
+});
+</script>
+{% endblock %}

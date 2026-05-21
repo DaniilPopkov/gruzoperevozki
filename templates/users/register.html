@@ -1,0 +1,280 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="auth-card fade-on-scroll">
+                <div class="auth-header">
+                    <i class="bi bi-person-plus"></i>
+                    <h2>Регистрация</h2>
+                    <p>Создайте аккаунт для заказа перевозок</p>
+                </div>
+                <div class="auth-body">
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            Пожалуйста, исправьте ошибки ниже.
+                        </div>
+                    {% endif %}
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="form-group mb-3">
+                            <label class="form-label text-white">Логин *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                {{ form.username }}
+                            </div>
+                            {% if form.username.errors %}
+                                <div class="text-danger small mt-1">{{ form.username.errors }}</div>
+                            {% else %}
+                                <div class="form-text text-white-50">Только буквы и цифры</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-white">Имя *</label>
+                                {{ form.first_name }}
+                                {% if form.first_name.errors %}
+                                    <div class="text-danger small mt-1">{{ form.first_name.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-white">Фамилия</label>
+                                {{ form.last_name }}
+                                {% if form.last_name.errors %}
+                                    <div class="text-danger small mt-1">{{ form.last_name.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            <label class="form-label text-white">Email *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                {{ form.email }}
+                            </div>
+                            {% if form.email.errors %}
+                                <div class="text-danger small mt-1">{{ form.email.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            <label class="form-label text-white">Телефон *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-phone"></i></span>
+                                {{ form.phone }}
+                            </div>
+                            {% if form.phone.errors %}
+                                <div class="text-danger small mt-1">{{ form.phone.errors }}</div>
+                            {% else %}
+                                <div class="form-text text-white-50">Формат: +7 (999) 123-45-67</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            <label class="form-label text-white">Пароль *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                {{ form.password1 }}
+                                <button type="button" class="input-group-text toggle-password">
+                                    <i class="bi bi-eye-slash"></i>
+                                </button>
+                            </div>
+                            {% if form.password1.errors %}
+                                <div class="text-danger small mt-1">{{ form.password1.errors }}</div>
+                            {% else %}
+                                <div class="form-text text-white-50">Не менее 8 символов</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <label class="form-label text-white">Подтверждение пароля *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                {{ form.password2 }}
+                                <button type="button" class="input-group-text toggle-password">
+                                    <i class="bi bi-eye-slash"></i>
+                                </button>
+                            </div>
+                            {% if form.password2.errors %}
+                                <div class="text-danger small mt-1">{{ form.password2.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 py-2">
+                            <i class="bi bi-person-plus me-2"></i>Зарегистрироваться
+                        </button>
+                    </form>
+                    
+                    <div class="auth-footer">
+                        <p>Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.auth-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.auth-header {
+    background: #0d0d0d;
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.auth-header i {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.auth-header h2 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.auth-header p {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 0;
+}
+
+.auth-body {
+    padding: 1.5rem;
+}
+
+.input-group-text {
+    background: #0d0d0d;
+    border: 1px solid #333;
+    color: #888;
+}
+
+.form-control {
+    background: #0d0d0d;
+    border: 1px solid #333;
+    color: #ffffff;
+    padding: 0.7rem 1rem;
+}
+
+.form-control:focus {
+    border-color: #ffffff;
+    box-shadow: none;
+    background: #0d0d0d;
+    color: #ffffff;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #2a2a2a;
+}
+
+.auth-footer p {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 0;
+}
+
+.auth-footer a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Анимация
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.fade-on-scroll').forEach(el => observer.observe(el));
+    
+    // Toggle password visibility
+    document.querySelectorAll('.toggle-password').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const input = this.closest('.input-group').querySelector('input');
+            const icon = this.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            }
+        });
+    });
+    
+    // ПРАВИЛЬНАЯ МАСКА ДЛЯ ТЕЛЕФОНА
+    const phoneInput = document.querySelector('input[name="phone"]');
+    if (phoneInput) {
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            // Если начинается с 8, меняем на 7
+            if (value.startsWith('8')) {
+                value = '7' + value.substring(1);
+            }
+            
+            // Ограничиваем 11 цифрами
+            if (value.length > 11) {
+                value = value.substring(0, 11);
+            }
+            
+            // Применяем маску
+            if (value.length === 0) {
+                e.target.value = '';
+            } else if (value.length <= 1) {
+                e.target.value = `+7 (${value}`;
+            } else if (value.length <= 4) {
+                e.target.value = `+7 (${value.substring(1, 4)}`;
+            } else if (value.length <= 7) {
+                e.target.value = `+7 (${value.substring(1, 4)}) ${value.substring(4)}`;
+            } else if (value.length <= 9) {
+                e.target.value = `+7 (${value.substring(1, 4)}) ${value.substring(4, 7)}-${value.substring(7)}`;
+            } else {
+                e.target.value = `+7 (${value.substring(1, 4)}) ${value.substring(4, 7)}-${value.substring(7, 9)}-${value.substring(9, 11)}`;
+            }
+        });
+        
+        // Разрешаем только цифры и управляющие клавиши
+        phoneInput.addEventListener('keydown', function(e) {
+            const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Home', 'End'];
+            if (allowedKeys.includes(e.key)) return;
+            if (!/^\d$/.test(e.key) && e.key !== '+') {
+                e.preventDefault();
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

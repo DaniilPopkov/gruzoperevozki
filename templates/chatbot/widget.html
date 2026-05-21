@@ -1,0 +1,402 @@
+{% load static %}
+
+<div id="chatWidget" class="chat-widget">
+    <div class="chat-button" id="chatButton">
+        <img src="{% static 'images/logo-icon.png' %}" alt="Чат" height="28">
+    </div>
+    
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <img src="{% static 'images/logo-icon.png' %}" alt="HaulHub" height="24">
+                <span>Ассистент сайта "Грузоперевозки"</span>
+                <span class="online-status"></span>
+            </div>
+            <button class="chat-close" id="chatClose">×</button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-avatar">🤖</div>
+                <div class="message-bubble">
+                    👋 Здравствуйте! Я ассистент сайта "Грузопервезки".<br>
+                    Расскажу о грузоперевозках, ценах и помогу сориентироваться на сайте.<br><br>
+                    Что вас интересует?
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-quick-buttons">
+            <button class="quick-btn" data-action="price">💰 Цена</button>
+            <button class="quick-btn" data-action="calculator">🧮 Калькулятор</button>
+            <button class="quick-btn" data-action="order">📝 Заказать</button>
+            <button class="quick-btn" data-action="vehicles">🚛 Автопарк</button>
+            <button class="quick-btn" data-action="contacts">📞 Контакты</button>
+        </div>
+        
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Напишите сообщение...">
+            <button id="chatSendBtn">📩</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.chat-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-family: 'Inter', sans-serif;
+}
+
+.chat-button {
+    width: 55px;
+    height: 55px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+
+.chat-button:hover {
+    transform: scale(1.05);
+}
+
+.chat-window {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 360px;
+    height: 520px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.chat-window.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.chat-header {
+    background: #0d0d0d;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.online-status {
+    width: 8px;
+    height: 8px;
+    background: #2ecc71;
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.chat-close {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.chat-close:hover {
+    color: #fff;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #0d0d0d;
+}
+
+.message {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    animation: fadeIn 0.3s ease;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.message-avatar {
+    width: 30px;
+    height: 30px;
+    background: #2a2a2a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.message-bubble {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.bot .message-bubble {
+    background: #2a2a2a;
+    color: #e0e0e0;
+}
+
+.message.user .message-bubble {
+    background: #fff;
+    color: #0a0a0a;
+}
+
+.chat-quick-buttons {
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid #2a2a2a;
+    background: #0d0d0d;
+}
+
+.quick-btn {
+    background: #2a2a2a;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: #e0e0e0;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quick-btn:hover {
+    background: #fff;
+    color: #0a0a0a;
+}
+
+.chat-input-area {
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #2a2a2a;
+    background: #0d0d0d;
+}
+
+#chatInput {
+    flex: 1;
+    background: #2a2a2a;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 25px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+}
+
+#chatInput::placeholder {
+    color: #888;
+}
+
+#chatSendBtn {
+    background: #fff;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.2s;
+}
+
+#chatSendBtn:hover {
+    transform: scale(1.05);
+}
+
+.typing {
+    display: flex;
+    gap: 5px;
+    padding: 10px 14px;
+    background: #2a2a2a;
+    border-radius: 18px;
+    width: fit-content;
+}
+
+.typing span {
+    width: 6px;
+    height: 6px;
+    background: #888;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-8px); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #1a1a1a; }
+::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }
+
+@media (max-width: 576px) {
+    .chat-window { width: calc(100vw - 40px); right: 0; }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const chatButton = document.getElementById('chatButton');
+    const chatWindow = document.getElementById('chatWindow');
+    const chatClose = document.getElementById('chatClose');
+    const chatInput = document.getElementById('chatInput');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    const chatMessages = document.getElementById('chatMessages');
+    
+    function getCookie(name) {
+        let value = "; " + document.cookie;
+        let parts = value.split("; " + name + "=");
+        if (parts.length == 2) return parts.pop().split(";").shift();
+    }
+    
+    function scrollToBottom() {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    function addMessage(text, isUser = false) {
+        const div = document.createElement('div');
+        div.className = `message ${isUser ? 'user' : 'bot'}`;
+        div.innerHTML = isUser ? `
+            <div class="message-bubble">${escapeHtml(text)}</div>
+        ` : `
+            <div class="message-avatar">🤖</div>
+            <div class="message-bubble">${escapeHtml(text)}</div>
+        `;
+        chatMessages.appendChild(div);
+        scrollToBottom();
+    }
+    
+    function showTyping() {
+        const div = document.createElement('div');
+        div.className = 'message bot';
+        div.id = 'typingIndicator';
+        div.innerHTML = `
+            <div class="message-avatar">🤖</div>
+            <div class="typing"><span></span><span></span><span></span></div>
+        `;
+        chatMessages.appendChild(div);
+        scrollToBottom();
+    }
+    
+    function hideTyping() {
+        const el = document.getElementById('typingIndicator');
+        if (el) el.remove();
+    }
+    
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML.replace(/\n/g, '<br>');
+    }
+    
+    async function sendToAPI(message, isQuick = false) {
+        const url = isQuick ? '/chatbot/api/quick-action/' : '/chatbot/api/chat/';
+        const body = isQuick ? JSON.stringify({ action: message }) : JSON.stringify({ message: message });
+        
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: body
+            });
+            const data = await response.json();
+            return data.response || data.error || 'Извините, произошла ошибка.';
+        } catch (error) {
+            return 'Ошибка соединения. Попробуйте позже.';
+        }
+    }
+    
+    async function sendMessage(message, isQuick = false) {
+        addMessage(message, true);
+        showTyping();
+        const response = await sendToAPI(message, isQuick);
+        hideTyping();
+        addMessage(response, false);
+    }
+    
+    // Открытие/закрытие чата
+    chatButton.addEventListener('click', () => {
+        chatWindow.classList.add('open');
+        chatInput.focus();
+    });
+    
+    chatClose.addEventListener('click', () => {
+        chatWindow.classList.remove('open');
+    });
+    
+    // Отправка сообщения
+    chatSendBtn.addEventListener('click', async () => {
+        const msg = chatInput.value.trim();
+        if (!msg) return;
+        chatInput.value = '';
+        await sendMessage(msg);
+    });
+    
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') chatSendBtn.click();
+    });
+    
+    // Быстрые кнопки
+    document.querySelectorAll('.quick-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const action = btn.dataset.action;
+            const text = btn.textContent.trim();
+            await sendMessage(action, true);
+        });
+    });
+});
+</script>

@@ -1,0 +1,31 @@
+[
+  {"model": "vehicles.vehicletype", "pk": 1, "fields": {"name": "ГАЗель NEXT Рефрижератор", "slug": "gazel-next-ref", "capacity_kg": 1300, "body_type": "refrigerator", "price_per_km": 45, "min_price": 2000, "is_active": true, "is_popular": true, "order": 1, "suitable_cargo_types": [1,2,3,4,5,6,7,8,9]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 2, "fields": {"name": "ГАЗель NEXT Тент", "slug": "gazel-next-tent", "capacity_kg": 1500, "body_type": "tent", "price_per_km": 28, "min_price": 1500, "is_active": true, "is_popular": true, "order": 2, "suitable_cargo_types": [10,11,12]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 3, "fields": {"name": "Dostavtor 3т Рефрижератор", "slug": "dostavtor-3t-ref", "capacity_kg": 3000, "body_type": "refrigerator", "price_per_km": 55, "min_price": 3500, "is_active": true, "is_popular": true, "order": 3, "suitable_cargo_types": [1,2,3,4,5,6,7,8,9]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 4, "fields": {"name": "Dostavtor 5т Рефрижератор", "slug": "dostavtor-5t-ref", "capacity_kg": 5000, "body_type": "refrigerator", "price_per_km": 58, "min_price": 4000, "is_active": true, "is_popular": true, "order": 4, "suitable_cargo_types": [1,2,3,4,5,6,7,8,9]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 5, "fields": {"name": "Dostavtor 5т Тент", "slug": "dostavtor-5t-tent", "capacity_kg": 5000, "body_type": "tent", "price_per_km": 42, "min_price": 3000, "is_active": true, "order": 5, "suitable_cargo_types": [10,11,12]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 6, "fields": {"name": "Mercedes Atego Рефрижератор", "slug": "mercedes-atego-ref", "capacity_kg": 7000, "body_type": "refrigerator", "price_per_km": 72, "min_price": 5000, "is_active": true, "order": 6, "suitable_cargo_types": [1,2,3,4,5,6,7,8,9]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 7, "fields": {"name": "MAN TGL Рефрижератор", "slug": "man-tgl-ref", "capacity_kg": 7500, "body_type": "refrigerator", "price_per_km": 68, "min_price": 4800, "is_active": true, "order": 7, "suitable_cargo_types": [1,2,3,4,5,6,7,8,9]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 8, "fields": {"name": "DAF XF Рефрижератор", "slug": "daf-xf-ref", "capacity_kg": 12000, "body_type": "refrigerator", "price_per_km": 75, "min_price": 6000, "is_active": true, "order": 8, "suitable_cargo_types": [1,2,3,4,5,6,7,8,9]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 9, "fields": {"name": "Scania R Рефрижератор", "slug": "scania-r-ref", "capacity_kg": 13000, "body_type": "refrigerator", "price_per_km": 85, "min_price": 7000, "is_active": true, "order": 9, "suitable_cargo_types": [1,2,3,4,5,6,7,8,9]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 10, "fields": {"name": "Volvo FH Рефрижератор", "slug": "volvo-fh-ref", "capacity_kg": 16000, "body_type": "refrigerator", "price_per_km": 88, "min_price": 7500, "is_active": true, "order": 10, "suitable_cargo_types": [1,2,3,4,5,6,7,8,9]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 11, "fields": {"name": "DAF XF+ Рефрижератор", "slug": "daf-xf-plus-ref", "capacity_kg": 21000, "body_type": "refrigerator", "price_per_km": 80, "min_price": 7000, "is_active": true, "order": 11, "suitable_cargo_types": [1,2,3,4,5,6,7,8,9]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 12, "fields": {"name": "Volvo FH 4x2 Рефрижератор", "slug": "volvo-fh-4x2-ref", "capacity_kg": 20500, "body_type": "refrigerator", "price_per_km": 92, "min_price": 8500, "is_active": true, "order": 12, "suitable_cargo_types": [1,2,3,4,5,6,7,8,9]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 13, "fields": {"name": "Shacman X6000 Рефрижератор", "slug": "shacman-x6000-ref", "capacity_kg": 21000, "body_type": "refrigerator", "price_per_km": 78, "min_price": 6800, "is_active": true, "order": 13, "suitable_cargo_types": [1,2,3,4,5,6,7,8,9]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 14, "fields": {"name": "DAF XF Тент", "slug": "daf-xf-tent", "capacity_kg": 21000, "body_type": "tent", "price_per_km": 65, "min_price": 5500, "is_active": true, "order": 14, "suitable_cargo_types": [10,11,12]}},
+  
+  {"model": "vehicles.vehicletype", "pk": 15, "fields": {"name": "MAN TGX Тент", "slug": "man-tgx-tent", "capacity_kg": 20500, "body_type": "tent", "price_per_km": 68, "min_price": 5800, "is_active": true, "order": 15, "suitable_cargo_types": [10,11,12]}}
+]

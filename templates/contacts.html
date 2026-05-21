@@ -1,0 +1,455 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Контакты компании - Грузоперевозки{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Заголовок -->
+    <div class="text-center mb-5 fade-on-scroll">
+        <span class="badge bg-primary px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-geo-alt me-2"></i>Контакты
+        </span>
+        <h1 class="display-4 fw-bold text-white mb-3">Свяжитесь с нами</h1>
+        <p class="lead text-white-50 mx-auto" style="max-width: 600px;">Мы всегда на связи и готовы ответить на ваши вопросы</p>
+    </div>
+    
+    <div class="row g-5">
+        <!-- ЛЕВАЯ КОЛОНКА - Контактная информация -->
+        <div class="col-lg-5">
+            <div class="contacts-info fade-on-scroll">
+                <!-- Декоративная линия сверху -->
+                <div class="decor-line"></div>
+                
+                <!-- Адрес -->
+                <div class="info-block">
+                    <div class="info-icon">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3 class="info-title">Наш офис</h3>
+                        <p class="info-text">Курская обл., д. Ворошнево, ул. Сосновая, 28, офис 2</p>
+                        <div class="info-line"></div>
+                    </div>
+                </div>
+                
+                <!-- Телефон -->
+                <div class="info-block">
+                    <div class="info-icon">
+                        <i class="bi bi-telephone"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3 class="info-title">Телефон</h3>
+                        <p class="info-text">
+                            <a href="tel:+79513232075">+7 (951) 323-20-74</a>
+                        </p>
+                        <div class="info-line"></div>
+                    </div>
+                </div>
+                
+                <!-- Email -->
+                <div class="info-block">
+                    <div class="info-icon">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3 class="info-title">Email</h3>
+                        <p class="info-text">
+                            <a href="mailto:info@gruzperevoz.ru">info@gruzperevoz.ru</a>
+                        </p>
+                        <div class="info-line"></div>
+                    </div>
+                </div>
+                
+                <!-- Режим работы -->
+                <div class="info-block">
+                    <div class="info-icon">
+                        <i class="bi bi-clock"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3 class="info-title">Режим работы</h3>
+                        <p class="info-text">8:00 - 20:00</p>
+                        <div class="info-line"></div>
+                    </div>
+                </div>
+                
+                <!-- Социальные сети -->
+                <div class="info-block">
+                    <div class="info-icon">
+                        <i class="bi bi-share"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3 class="info-title">Социальные сети</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link" target="_blank">
+                                <i class="bi bi-telegram"></i>
+                                <span>Telegram</span>
+                            </a>
+                            <a href="#" class="social-link" target="_blank">
+                                <i class="bi bi-whatsapp"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                        <div class="info-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ПРАВАЯ КОЛОНКА - Фото и реквизиты друг за дружкой -->
+        <div class="col-lg-7">
+            <!-- Фото офиса сверху -->
+            <div class="office-photo fade-on-scroll">
+                <img src="{% static 'images/office.jpg' %}" alt="Наш офис">
+                <div class="office-overlay">
+                    <span><i class="bi bi-building me-1"></i> Наш главный офис</span>
+                </div>
+            </div>
+            
+            <!-- Реквизиты снизу -->
+            <div class="contacts-details fade-on-scroll mt-4">
+                <div class="details-header">
+                    <i class="bi bi-file-text"></i> Реквизиты компании
+                </div>
+                <div class="details-body">
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">ИНН</span>
+                            <span class="detail-value">46170063416</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">ОГРН</span>
+                            <span class="detail-value">304461108900066</span>
+                        </div>
+                        <div class="detail-item full-width">
+                            <span class="detail-label">Юридический адрес</span>
+                            <span class="detail-value">305527, Курская обл., д. Ворошнево, ул. Сосновая, 28, офис 2</span>
+                        </div>
+                        <div class="detail-item full-width">
+                            <span class="detail-label">Расчётный счёт</span>
+                            <span class="detail-value">40802810916040001028</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Банк</span>
+                            <span class="detail-value">АО "ЭКСПОБАНК"</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">БИК</span>
+                            <span class="detail-value"> 043807330</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Корр. счёт</span>
+                            <span class="detail-value">30101810345250000330</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Анимация при скролле */
+.fade-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.fade-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ЛЕВАЯ КОЛОНКА - Контакты */
+.contacts-info {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 24px;
+    padding: 1.5rem;
+    position: relative;
+    height: 100%;
+}
+
+.decor-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 3px;
+}
+
+.info-block {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-block:last-child {
+    margin-bottom: 0;
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.info-icon i {
+    font-size: 1.4rem;
+    color: #ffffff;
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.info-text {
+    color: #ffffff;
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.info-text a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.info-text a:hover {
+    opacity: 0.7;
+}
+
+.info-line {
+    width: 40px;
+    height: 2px;
+    background: #333;
+    margin-top: 0.5rem;
+}
+
+/* Социальные сети */
+.social-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #0d0d0d;
+    padding: 0.5rem 1rem;
+    border-radius: 40px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: #ffffff;
+    color: #0a0a0a;
+}
+
+.social-link i {
+    font-size: 1rem;
+}
+
+/* ПРАВАЯ КОЛОНКА - Фото офиса */
+.office-photo {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    height: 240px;
+}
+
+.office-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.office-photo:hover img {
+    transform: scale(1.02);
+}
+
+.office-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%);
+    padding: 1rem;
+    text-align: center;
+}
+
+.office-overlay span {
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ПРАВАЯ КОЛОНКА - Реквизиты */
+.contacts-details {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.details-header {
+    background: #0d0d0d;
+    padding: 1rem 1.2rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.details-header i {
+    margin-right: 8px;
+}
+
+.details-body {
+    padding: 1.2rem;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #0d0d0d;
+    padding: 0.8rem;
+    border-radius: 12px;
+}
+
+.detail-item.full-width {
+    grid-column: span 2;
+}
+
+.detail-label {
+    font-size: 0.7rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    font-size: 0.85rem;
+    color: #ffffff;
+    word-break: break-word;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .info-block {
+        gap: 0.8rem;
+    }
+    
+    .info-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .info-icon i {
+        font-size: 1.1rem;
+    }
+    
+    .info-title {
+        font-size: 0.7rem;
+    }
+    
+    .info-text {
+        font-size: 0.85rem;
+    }
+    
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .detail-item.full-width {
+        grid-column: span 1;
+    }
+    
+    .social-links {
+        gap: 0.8rem;
+    }
+    
+    .social-link {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.75rem;
+    }
+    
+    .office-photo {
+        height: 180px;
+    }
+}
+
+@media (max-width: 576px) {
+    .contacts-info {
+        padding: 1rem;
+    }
+    
+    .details-body {
+        padding: 1rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -30px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.fade-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
+    
+    setTimeout(() => {
+        document.querySelectorAll('.fade-on-scroll').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 50) {
+                el.classList.add('visible');
+            }
+        });
+    }, 100);
+});
+</script>
+{% endblock %}

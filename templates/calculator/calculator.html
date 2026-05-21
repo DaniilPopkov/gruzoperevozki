@@ -1,0 +1,736 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Калькулятор стоимости перевозки {% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Заголовок -->
+    <div class="text-center mb-5 fade-on-scroll">
+        <span class="badge bg-primary px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-calculator-fill me-2"></i>Калькулятор
+        </span>
+        <h1 class="display-4 fw-bold text-white mb-3">Рассчитайте стоимость перевозки</h1>
+        <p class="lead text-white-50 mx-auto" style="max-width: 600px;">Узнайте примерную стоимость за 1 минуту</p>
+    </div>
+    
+    <div class="row g-5">
+        <!-- Левая колонка - форма -->
+        <div class="col-lg-6">
+            <div class="calculator-form-card fade-on-scroll">
+                <div class="calculator-form-header">
+                    <i class="bi bi-sliders2"></i> Параметры перевозки
+                </div>
+                <div class="calculator-form-body">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <form method="post" id="calculatorForm">
+                        {% csrf_token %}
+                        
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+                        
+                        <!-- Маршрут -->
+                        <div class="form-group mb-4">
+                            <label class="form-label text-white">
+                                <i class="bi bi-geo-alt-fill me-1"></i> Маршрут
+                            </label>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    {{ form.from_city }}
+                                    <div class="form-text text-white-50">Откуда</div>
+                                </div>
+                                <div class="col-6">
+                                    {{ form.to_city }}
+                                    <div class="form-text text-white-50">Куда</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Расстояние и вес -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label text-white">
+                                    <i class="bi bi-rulers me-1"></i> {{ form.distance.label }}
+                                </label>
+                                <div class="input-group">
+                                    {{ form.distance }}
+                                    <span class="input-group-text">км</span>
+                                </div>
+                                {% if form.distance.errors %}
+                                    <div class="text-danger small mt-1">{{ form.distance.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-white">
+                                    <i class="bi bi-weight-scale me-1"></i> {{ form.weight.label }}
+                                </label>
+                                <div class="input-group">
+                                    {{ form.weight }}
+                                    <span class="input-group-text">кг</span>
+                                </div>
+                                {% if form.weight.errors %}
+                                    <div class="text-danger small mt-1">{{ form.weight.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Услуга -->
+                        <div class="form-group mb-4">
+                            <label class="form-label text-white">
+                                <i class="bi bi-truck me-1"></i> {{ form.service.label }}
+                            </label>
+                            {{ form.service }}
+                            <div class="form-text text-white-50">Выберите тип перевозки</div>
+                            {% if form.service.errors %}
+                                <div class="text-danger small mt-1">{{ form.service.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Тип груза -->
+                        <div class="form-group mb-4">
+                            <label class="form-label text-white">
+                                <i class="bi bi-box me-1"></i> {{ form.cargo_type.label }}
+                            </label>
+                            {{ form.cargo_type }}
+                            <div class="form-text text-white-50">Влияет на итоговую стоимость</div>
+                            {% if form.cargo_type.errors %}
+                                <div class="text-danger small mt-1">{{ form.cargo_type.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Коэффициенты -->
+                        <div class="coefficients-block mb-4">
+                            <div class="coefficients-title">
+                                <i class="bi bi-info-circle"></i> Коэффициенты типов грузов
+                            </div>
+                            <div class="coefficients-list">
+                                {% for cargo in cargo_types %}
+                                    <div class="coefficient-item">
+                                        <span class="coeff-name">{{ cargo.name }}</span>
+                                        <span class="coeff-value">x{{ cargo.coefficient }}</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-calculate w-100" id="calculateBtn">
+                            <i class="bi bi-calculator-fill me-2"></i>
+                            <span>Рассчитать стоимость</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Правая колонка - результат -->
+        <div class="col-lg-6">
+            {% if result %}
+                <div class="calculator-result-card fade-on-scroll">
+                    <div class="calculator-result-header">
+                        <i class="bi bi-check-circle-fill me-2"></i> Результат расчёта
+                    </div>
+                    <div class="calculator-result-body">
+                        <!-- Итоговая цена -->
+                        <div class="result-price">
+                            <span class="result-price-value">{{ result.final_price|floatformat:0 }}</span>
+                            <span class="result-price-currency">рублей</span>
+                        </div>
+                        
+                        <!-- Информация о маршруте -->
+                        <div class="result-route">
+                            <div class="route-point">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                <span>{{ result.from_city }}</span>
+                            </div>
+                            <div class="route-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </div>
+                            <div class="route-point">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                <span>{{ result.to_city }}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Краткая информация -->
+                        <div class="result-stats">
+                            <div class="result-stat">
+                                <span class="stat-label">Расстояние</span>
+                                <span class="stat-value">{{ result.distance }} км</span>
+                            </div>
+                            <div class="result-stat">
+                                <span class="stat-label">Вес груза</span>
+                                <span class="stat-value">{{ result.weight|floatformat:0 }} кг</span>
+                            </div>
+                            <div class="result-stat">
+                                <span class="stat-label">Тип груза</span>
+                                <span class="stat-value">{{ result.cargo_type.name }} (x{{ result.cargo_type.coefficient }})</span>
+                            </div>
+                            <div class="result-stat">
+                                <span class="stat-label">Тариф</span>
+                                <span class="stat-value">{{ result.service.name }}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Детализация -->
+                        <div class="result-details">
+                            <div class="detail-item">
+                                <span>За расстояние ({{ result.distance }} км × {{ result.service.price_per_km }} ₽/км)</span>
+                                <span>{{ result.distance|floatformat:0 }} ₽</span>
+                            </div>
+                            {% if result.service.price_per_kg > 0 %}
+                                <div class="detail-item">
+                                    <span>За вес ({{ result.weight|floatformat:0 }} кг × {{ result.service.price_per_kg }} ₽/кг)</span>
+                                    <span>{{ result.weight|floatformat:0 }} ₽</span>
+                                </div>
+                            {% endif %}
+                            <div class="detail-item muted">
+                                <span>Базовая стоимость</span>
+                                <span>{{ result.base_price|floatformat:0 }} ₽</span>
+                            </div>
+                            <div class="detail-item highlight">
+                                <span>Коэффициент ({{ result.cargo_type.name }})</span>
+                                <span>x{{ result.cargo_type.coefficient }}</span>
+                            </div>
+                            <div class="detail-item total">
+                                <span>Итого</span>
+                                <span>{{ result.final_price|floatformat:0 }} ₽</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Формула расчёта -->
+                        <div class="result-formula">
+                            <div class="formula-label">Формула расчёта</div>
+                            <div class="formula-text">
+                                ({{ result.distance }} × {{ result.service.price_per_km }}) 
+                                {% if result.service.price_per_kg > 0 %} + ({{ result.weight|floatformat:0 }} × {{ result.service.price_per_kg }}) {% endif %}
+                                × {{ result.cargo_type.coefficient }} = {{ result.final_price|floatformat:0 }} ₽
+                            </div>
+                        </div>
+                        
+                        <!-- Кнопка заказа -->
+                        <a href="{% url 'order' %}?from_city={{ result.from_city|urlencode }}&to_city={{ result.to_city|urlencode }}&weight={{ result.weight|floatformat:0 }}&service={{ result.service.id }}&cargo_type={{ result.cargo_type.id }}" 
+                           class="btn btn-primary btn-order w-100 mt-3">
+                            <i class="bi bi-truck me-2"></i>Заказать перевозку
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <div class="calculator-placeholder fade-on-scroll">
+                    <div class="placeholder-icon">
+                        <i class="bi bi-calculator-fill"></i>
+                    </div>
+                    <h4 class="text-white mb-2">Заполните форму</h4>
+                    <p class="text-white-50">Укажите параметры перевозки,<br>и мы рассчитаем стоимость</p>
+                    <div class="placeholder-steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <span class="step-text">Укажите маршрут</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <span class="step-text">Введите расстояние и вес</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <span class="step-text">Выберите услугу и тип груза</span>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- История расчётов -->
+    {% if history %}
+        <div class="history-section mt-5 fade-on-scroll">
+            <div class="history-header">
+                <i class="bi bi-clock-history me-2"></i>
+                {% if user.is_authenticated %}Мои последние расчёты{% else %}Последние расчёты{% endif %}
+            </div>
+            <div class="history-list">
+                {% for item in history %}
+                    <div class="history-item">
+                        <div class="history-route">
+                            <span>{{ item.from_city|default:"—" }}</span>
+                            <i class="bi bi-arrow-right"></i>
+                            <span>{{ item.to_city|default:"—" }}</span>
+                        </div>
+                        <div class="history-details">
+                            <span>{{ item.distance }} км</span>
+                            <span>{{ item.weight|floatformat:0 }} кг</span>
+                            <span>{{ item.service.title|default:"—" }}</span>
+                        </div>
+                        <div class="history-price">{{ item.final_price|floatformat:0 }} ₽</div>
+                        <div class="history-date">{{ item.created_at|date:"d.m.Y H:i" }}</div>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'calculator:calculation_detail' item.id %}" class="history-link" title="Детали">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+/* Анимация при скролле */
+.fade-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.fade-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Карточка формы */
+.calculator-form-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.calculator-form-header {
+    background: #0d0d0d;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 1rem;
+}
+
+.calculator-form-header i {
+    margin-right: 8px;
+}
+
+.calculator-form-body {
+    padding: 1.5rem;
+}
+
+/* Коэффициенты */
+.coefficients-block {
+    background: #0d0d0d;
+    border-radius: 16px;
+    padding: 1rem;
+}
+
+.coefficients-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 0.8rem;
+}
+
+.coefficients-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.coefficient-item {
+    background: #1a1a1a;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+}
+
+.coeff-name {
+    color: #cccccc;
+}
+
+.coeff-value {
+    color: #ffffff;
+    font-weight: 600;
+    margin-left: 6px;
+}
+
+/* Кнопка рассчитать */
+.btn-calculate {
+    background: #ffffff;
+    color: #0a0a0a;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-calculate:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+/* Карточка результата */
+.calculator-result-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.calculator-result-header {
+    background: #0d0d0d;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.calculator-result-body {
+    padding: 1.5rem;
+}
+
+.result-price {
+    text-align: center;
+    padding: 1rem;
+    background: #0d0d0d;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+}
+
+.result-price-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.result-price-currency {
+    font-size: 1rem;
+    color: #888;
+    margin-left: 5px;
+}
+
+.result-route {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 1rem;
+    background: #0d0d0d;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+}
+
+.route-point {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.route-arrow i {
+    color: #888;
+}
+
+.result-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.result-stat {
+    background: #0d0d0d;
+    padding: 0.8rem;
+    border-radius: 12px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.7rem;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.result-details {
+    background: #0d0d0d;
+    border-radius: 16px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 0.85rem;
+    color: #cccccc;
+}
+
+.detail-item.muted {
+    color: #888;
+}
+
+.detail-item.highlight {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.detail-item.total {
+    border-bottom: none;
+    padding-top: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.result-formula {
+    background: #0d0d0d;
+    border-radius: 12px;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.formula-label {
+    font-size: 0.7rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.formula-text {
+    font-size: 0.75rem;
+    color: #cccccc;
+    font-family: monospace;
+}
+
+.btn-order {
+    background: #ffffff;
+    color: #0a0a0a;
+    font-weight: 600;
+    padding: 0.8rem;
+}
+
+.btn-order:hover {
+    background: #e0e0e0;
+}
+
+/* Плейсхолдер */
+.calculator-placeholder {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 24px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.placeholder-icon i {
+    font-size: 4rem;
+    color: #2a2a2a;
+    margin-bottom: 1rem;
+}
+
+.placeholder-steps {
+    margin-top: 1.5rem;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.step-number {
+    width: 28px;
+    height: 28px;
+    background: #0d0d0d;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.step-text {
+    font-size: 0.85rem;
+    color: #cccccc;
+}
+
+/* История расчётов */
+.history-section {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.history-header {
+    background: #0d0d0d;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.history-list {
+    padding: 0.5rem;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 1rem;
+    border-bottom: 1px solid #2a2a2a;
+    transition: background 0.3s ease;
+}
+
+.history-item:hover {
+    background: #0d0d0d;
+}
+
+.history-route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 0.85rem;
+}
+
+.history-route i {
+    color: #888;
+    font-size: 0.7rem;
+}
+
+.history-details {
+    display: flex;
+    gap: 12px;
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.history-price {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.history-date {
+    font-size: 0.7rem;
+    color: #666;
+}
+
+.history-link {
+    color: #888;
+    transition: color 0.3s ease;
+}
+
+.history-link:hover {
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .calculator-form-body {
+        padding: 1rem;
+    }
+    
+    .result-price-value {
+        font-size: 2rem;
+    }
+    
+    .result-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .history-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .history-details {
+        flex-wrap: wrap;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Observer для анимации при скролле
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -30px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.fade-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
+    
+    // Показываем элементы, которые уже видны
+    setTimeout(() => {
+        document.querySelectorAll('.fade-on-scroll').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 50) {
+                el.classList.add('visible');
+            }
+        });
+    }, 100);
+    
+    // Обработчик отправки формы
+    const form = document.getElementById('calculatorForm');
+    const btn = document.getElementById('calculateBtn');
+    
+    if (form) {
+        form.addEventListener('submit', function() {
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Рассчитываем...';
+            }
+        });
+    }
+    
+    // Валидация полей
+    const distanceInput = document.getElementById('id_distance');
+    const weightInput = document.getElementById('id_weight');
+    
+    if (distanceInput) {
+        distanceInput.addEventListener('input', function() {
+            if (this.value < 1) this.setCustomValidity('Расстояние должно быть больше 0 км');
+            else this.setCustomValidity('');
+        });
+    }
+    
+    if (weightInput) {
+        weightInput.addEventListener('input', function() {
+            if (this.value < 1) this.setCustomValidity('Вес должен быть больше 0 кг');
+            else this.setCustomValidity('');
+        });
+    }
+});
+</script>
+{% endblock %}

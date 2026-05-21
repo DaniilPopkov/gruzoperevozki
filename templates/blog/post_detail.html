@@ -1,0 +1,343 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb" class="mb-4 fade-on-scroll">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" class="text-white-50">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'post_list' %}" class="text-white-50">Блог</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'post_by_category' post.category.slug %}" class="text-white-50">{{ post.category.name }}</a></li>
+            <li class="breadcrumb-item active text-white">{{ post.title|truncatechars:40 }}</li>
+        </ol>
+    </nav>
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <article class="post-detail-card fade-on-scroll">
+                <!-- Категория -->
+                <div class="mb-3">
+                    <span class="post-category-badge">
+                        <i class="bi bi-folder me-1"></i> {{ post.category.name }}
+                    </span>
+                </div>
+                
+                <!-- Заголовок -->
+                <h1 class="post-detail-title">{{ post.title }}</h1>
+                
+                <!-- Мета-информация -->
+                <div class="post-detail-meta">
+                    <span><i class="bi bi-calendar3 me-1"></i> {{ post.created_at|date:"d.m.Y" }}</span>
+                    <span><i class="bi bi-eye me-1"></i> {{ post.views }} просмотров</span>
+                    <span><i class="bi bi-clock me-1"></i> {{ post.created_at|timesince }} назад</span>
+                </div>
+                
+                <!-- Изображение - ОБЩЕЕ ФОТО ДЛЯ НОВОСТЕЙ БЕЗ КАРТИНКИ -->
+                <div class="post-detail-image">
+                    {% if post.image %}
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                    {% else %}
+                        <img src="{% static 'images/blog-default.jpg' %}" alt="Новости грузоперевозок">
+                    {% endif %}
+                </div>
+                
+                <!-- Контент -->
+                <div class="post-detail-content">
+                    {{ post.content|linebreaks }}
+                </div>
+                
+                <!-- Кнопки поделиться -->
+                <div class="post-detail-share">
+                    <span class="me-3 text-white-50">Поделиться:</span>
+                    <div class="d-flex gap-2">
+                        <a href="https://t.me/share/url?url={{ request.build_absolute_uri }}&text={{ post.title }}" target="_blank" class="share-btn share-tg">
+                            <i class="bi bi-telegram"></i> Telegram
+                        </a>
+                        <a href="https://wa.me/?text={{ post.title }} {{ request.build_absolute_uri }}" target="_blank" class="share-btn share-wa">
+                            <i class="bi bi-whatsapp"></i> WhatsApp
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <!-- Навигация между статьями -->
+                <div class="post-detail-nav">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            {% if prev_post %}
+                                <a href="{{ prev_post.get_absolute_url }}" class="post-nav-link prev">
+                                    <span class="post-nav-label"><i class="bi bi-arrow-left me-1"></i> Предыдущая</span>
+                                    <span class="post-nav-title">{{ prev_post.title|truncatechars:35 }}</span>
+                                </a>
+                            {% endif %}
+                        </div>
+                        <div class="col-6 text-end">
+                            {% if next_post %}
+                                <a href="{{ next_post.get_absolute_url }}" class="post-nav-link next">
+                                    <span class="post-nav-label">Следующая <i class="bi bi-arrow-right ms-1"></i></span>
+                                    <span class="post-nav-title">{{ next_post.title|truncatechars:35 }}</span>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Похожие статьи -->
+            {% if related_posts %}
+                <div class="related-posts mt-5 fade-on-scroll">
+                    <h3 class="related-posts-title">Похожие статьи</h3>
+                    <div class="row g-4">
+                        {% for related in related_posts %}
+                            <div class="col-md-4">
+                                <div class="related-card">
+                                    <div class="related-card-image">
+                                        {% if related.image %}
+                                            <img src="{{ related.image.url }}" alt="{{ related.title }}">
+                                        {% else %}
+                                            <img src="{% static 'images/blog-default.jpg' %}" alt="{{ related.title }}">
+                                        {% endif %}
+                                    </div>
+                                    <div class="related-card-content">
+                                        <h4 class="related-card-title">{{ related.title|truncatechars:50 }}</h4>
+                                        <div class="related-card-meta">
+                                            <i class="bi bi-calendar3 me-1"></i> {{ related.created_at|date:"d.m.Y" }}
+                                        </div>
+                                        <a href="{{ related.get_absolute_url }}" class="related-card-link">
+                                            Читать <i class="bi bi-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.fade-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.fade-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.post-detail-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 24px;
+    padding: 2rem;
+}
+
+.post-category-badge {
+    display: inline-block;
+    background: #2a2a2a;
+    color: #ffffff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.post-detail-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 1rem 0 1rem;
+    line-height: 1.2;
+}
+
+.post-detail-meta {
+    display: flex;
+    gap: 20px;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #2a2a2a;
+    color: #888;
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.post-detail-image {
+    margin-bottom: 2rem;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.post-detail-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.post-detail-content {
+    color: #cccccc;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.post-detail-share {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 30px;
+    color: #cccccc;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.share-btn:hover {
+    background: #ffffff;
+    color: #0a0a0a;
+    border-color: #ffffff;
+}
+
+.post-detail-nav {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #2a2a2a;
+}
+
+.post-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+    padding: 0.8rem;
+    border-radius: 12px;
+    transition: background 0.2s ease;
+}
+
+.post-nav-link:hover {
+    background: #0d0d0d;
+}
+
+.post-nav-label {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.post-nav-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.related-posts-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #ffffff;
+    display: inline-block;
+}
+
+.related-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    height: 100%;
+}
+
+.related-card:hover {
+    transform: translateY(-3px);
+    border-color: #444;
+}
+
+.related-card-image {
+    height: 120px;
+    overflow: hidden;
+}
+
+.related-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.related-card-content {
+    padding: 1rem;
+}
+
+.related-card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.related-card-meta {
+    font-size: 0.7rem;
+    color: #888;
+    margin-bottom: 0.8rem;
+}
+
+.related-card-link {
+    font-size: 0.75rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.related-card-link:hover {
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .post-detail-card {
+        padding: 1.2rem;
+    }
+    .post-detail-title {
+        font-size: 1.5rem;
+    }
+    .post-detail-share {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.fade-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
+});
+</script>
+{% endblock %}

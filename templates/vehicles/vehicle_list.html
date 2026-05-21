@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Наш автопарк {% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Наш автопарк</h1>
+        <p class="lead text-muted">Современная техника для перевозки любых грузов</p>
+    </div>
+
+    <!-- Фильтр по типам грузов -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-lg-10">
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="{% url 'vehicles:vehicle_list' %}" class="btn btn-sm {% if not current_cargo %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill">
+                    <i class="bi bi-truck me-1"></i>Все
+                </a>
+                {% for cargo in cargo_types %}
+                <a href="{% url 'vehicles:vehicles_by_cargo' cargo.slug %}" class="btn btn-sm {% if current_cargo and current_cargo.id == cargo.id %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill">
+                    <i class="bi bi-box me-1"></i>{{ cargo.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Счётчик результатов -->
+    <div class="text-center mb-4">
+        <span class="badge bg-secondary px-3 py-2">Найдено {{ vehicles|length }} машин</span>
+    </div>
+
+    <!-- Список транспорта -->
+    <div class="row g-4">
+        {% for vehicle in vehicles %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 hover-lift overflow-hidden">
+                <div class="bg-dark text-center py-4">
+                     <img src="{% static 'images/logo-icon1.png' %}" alt="Транспорт" height="350" class="opacity-100">
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="card-title fw-bold">{{ vehicle.name }}</h5>
+                    
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <div class="small text-muted">Грузоподъемность</div>
+                            <div class="fw-bold">{{ vehicle.capacity_kg }} кг</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="small text-muted">Цена за км</div>
+                            <div class="fw-bold text-primary">{{ vehicle.price_per_km }} ₽</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <span class="badge bg-primary">{{ vehicle.get_body_type_display }}</span>
+                    </div>
+                    
+                    <!-- Какие грузы может перевозить -->
+                    {% if vehicle.suitable_cargo_types.all %}
+                    <div class="mb-3">
+                        <div class="small text-muted mb-1">Подходит для:</div>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% for cargo in vehicle.suitable_cargo_types.all|slice:":3" %}
+                            <span class="badge bg-light text-dark">{{ cargo.name }}</span>
+                            {% endfor %}
+                            {% if vehicle.suitable_cargo_types.count > 3 %}
+                            <span class="badge bg-light text-dark">+{{ vehicle.suitable_cargo_types.count|add:"-3" }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="{% url 'calculator:calculator' %}?vehicle={{ vehicle.id }}" class="btn btn-primary">
+                            <i class="bi bi-calculator me-2"></i>Рассчитать стоимость
+                        </a>
+                        <a href="{% url 'order' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-truck me-2"></i>Заказать
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <i class="bi bi-truck display-1 text-muted opacity-50 mb-3"></i>
+            <h4 class="fw-medium">Нет транспорта для выбранного типа груза</h4>
+            <p class="text-muted">Попробуйте выбрать другой тип груза или посмотреть весь автопарк</p>
+            <a href="{% url 'vehicles:vehicle_list' %}" class="btn btn-primary mt-2">
+                <i class="bi bi-truck me-2"></i>Показать весь автопарк
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgb(255, 255, 255) !important;
+}
+</style>
+{% endblock %}

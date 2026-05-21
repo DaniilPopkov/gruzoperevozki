@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Заявка принята{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <!-- Анимированная иконка -->
+            <div class="success-icon fade-in">
+                <i class="bi bi-check2-circle"></i>
+            </div>
+            
+            <!-- Заголовок -->
+            <h1 class="display-5 fw-bold text-white mt-4 fade-in">Спасибо за заявку!</h1>
+            
+            <!-- Номер заказа -->
+            {% if request.session.last_order_id %}
+                <div class="order-number fade-in">
+                    <span>Заказ №{{ request.session.last_order_id }}</span>
+                </div>
+            {% endif %}
+            
+            <!-- Текст -->
+            <p class="text-white-50 mb-4 fade-in">
+                Наш менеджер свяжется с вами в ближайшее время для уточнения деталей.
+            </p>
+            
+            <!-- Кнопка -->
+            <a href="/" class="btn btn-primary btn-lg px-5 fade-in">
+                <i class="bi bi-house me-2"></i>На главную
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.fade-in {
+    opacity: 0;
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-icon {
+    animation-delay: 0.1s;
+}
+
+.success-icon i {
+    font-size: 5rem;
+    color: #ffffff;
+    background: #1a1a1a;
+    padding: 1rem;
+    border-radius: 50%;
+    border: 1px solid #2a2a2a;
+}
+
+.order-number {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 60px;
+    padding: 0.5rem 1.5rem;
+    display: inline-block;
+    margin: 1rem 0;
+    animation-delay: 0.2s;
+}
+
+.order-number span {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+h1 {
+    animation-delay: 0.15s;
+}
+
+p {
+    animation-delay: 0.25s;
+}
+
+.btn {
+    animation-delay: 0.3s;
+}
+
+@media (max-width: 768px) {
+    .success-icon i {
+        font-size: 3.5rem;
+        padding: 0.8rem;
+    }
+    
+    .order-number span {
+        font-size: 0.9rem;
+    }
+}
+</style>
+{% endblock %}

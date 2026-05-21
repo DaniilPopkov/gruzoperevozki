@@ -1,0 +1,65 @@
+[
+  {
+    "model": "services.service",
+    "pk": 1,
+    "fields": {
+      "title": "Рефрижераторные перевозки",
+      "slug": "refrigerator-perevozki",
+      "description": "Перевозка скоропортящихся продуктов с соблюдением температурного режима",
+      "full_description": "Перевозка мяса, рыбы, молочной продукции, замороженных полуфабрикатов в рефрижераторах. Современные рефрижераторы поддерживают любую температуру от -25 до +10 градусов.",
+      "icon": "bi-snow2",
+      "price_display": "от 45 ₽/км",
+      "price_per_km": 45,
+      "price_per_kg": 0,
+      "min_price": 2000,
+      "image": "services/fridge.jpg",
+      "is_active": true,
+      "is_popular": true,
+      "order": 1,
+      "created_at": "2025-01-01T10:00:00Z",
+      "updated_at": "2025-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 2,
+    "fields": {
+      "title": "Перевозка напитков",
+      "slug": "perevozka-napitkov",
+      "description": "Доставка воды, соков, пива и других напитков",
+      "full_description": "Перевозка напитков в тентованных фурах. Доставка воды, соков, алкогольной и безалкогольной продукции с соблюдением условий перевозки.",
+      "icon": "bi-cup-straw",
+      "price_display": "от 28 ₽/км",
+      "price_per_km": 28,
+      "price_per_kg": 0,
+      "min_price": 1500,
+      "image": "services/drink.jpg",
+      "is_active": true,
+      "is_popular": true,
+      "order": 2,
+      "created_at": "2025-01-01T10:00:00Z",
+      "updated_at": "2025-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 3,
+    "fields": {
+      "title": "Перевозка сухих продуктов",
+      "slug": "perevozka-suhih-produktov",
+      "description": "Доставка консервов, круп, макаронных изделий",
+      "full_description": "Перевозка сухих продуктов в тентованных фурах. Экономичная доставка небольших партий товаров. Объединяем грузы от разных клиентов в одну машину.",
+      "icon": "bi-box-seam",
+      "price_display": "от 28 ₽/км",
+      "price_per_km": 28,
+      "price_per_kg": 0,
+      "min_price": 1500,
+      "image": "services/cargo.jpg",
+      "is_active": true,
+      "is_popular": false,
+      "order": 3,
+      "created_at": "2025-01-01T10:00:00Z",
+      "updated_at": "2025-01-01T10:00:00Z"
+    }
+  }
+]

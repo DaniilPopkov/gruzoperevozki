@@ -1,0 +1,578 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Мои заказы {% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Заголовок -->
+    <div class="text-center mb-5 fade-on-scroll">
+        <span class="badge bg-primary px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-truck me-2"></i>Мои заказы
+        </span>
+        <h1 class="display-4 fw-bold text-white mb-3">История заказов</h1>
+        <p class="lead text-white-50 mx-auto" style="max-width: 500px;">Все ваши заказы в одном месте</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Боковое меню -->
+        <div class="col-lg-3">
+            <div class="profile-sidebar fade-on-scroll">
+                <div class="sidebar-user">
+                    <div class="user-avatar">
+                        {% if user.profile.avatar %}
+                            <img src="{{ user.profile.avatar.url }}" alt="{{ user.first_name }}">
+                        {% else %}
+                            <span>{{ user.first_name|first|default:user.username|first|upper }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="user-name">{{ user.first_name|default:user.username }}</div>
+                    <div class="user-email">{{ user.email }}</div>
+                </div>
+                
+                <div class="sidebar-menu">
+                    <a href="{% url 'profile' %}" class="menu-item">
+                        <i class="bi bi-person"></i>
+                        <span>Профиль</span>
+                    </a>
+                    <a href="{% url 'profile_edit' %}" class="menu-item">
+                        <i class="bi bi-pencil-square"></i>
+                        <span>Редактировать</span>
+                    </a>
+                    <a href="{% url 'order_history' %}" class="menu-item active">
+                        <i class="bi bi-truck"></i>
+                        <span>Мои заказы</span>
+                    </a>
+                    <a href="{% url 'logout' %}" class="menu-item logout">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Выход</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Для админа -->
+            {% if is_admin %}
+                <div class="admin-card mt-4 fade-on-scroll">
+                    <div class="admin-header">
+                        <i class="bi bi-shield-lock"></i> Панель администратора
+                    </div>
+                    <div class="admin-body">
+                        <p class="mb-1">Вы вошли как администратор</p>
+                        <small class="text-white-50">Всего заказов: {{ orders|length }}</small>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- Список заказов -->
+        <div class="col-lg-9">
+            <div class="orders-card fade-on-scroll">
+                <div class="card-header-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <i class="bi bi-clock-history"></i> 
+                        {% if is_admin %}Все заказы клиентов{% else %}История моих заказов{% endif %}
+                    </div>
+                    <a href="{% url 'order' %}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-plus-circle me-1"></i>Новый заказ
+                    </a>
+                </div>
+                
+                <div class="card-body-custom">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-info alert-dismissible fade show">
+                                <i class="bi bi-info-circle me-2"></i> {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    {% if orders %}
+                        <div class="orders-list">
+                            {% for order in orders %}
+                                <div class="order-card">
+                                    <div class="order-header">
+                                        <div class="order-number">
+                                            <i class="bi bi-hash"></i> Заказ №{{ order.id }}
+                                        </div>
+                                        <div class="order-date">
+                                            <i class="bi bi-calendar3"></i> {{ order.created_at|date:"d.m.Y H:i" }}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="order-body">
+                                        <div class="order-info">
+                                            <div class="info-row">
+                                                <span class="info-label">Клиент:</span>
+                                                <span class="info-value">{{ order.name }}</span>
+                                            </div>
+                                            {% if is_admin %}
+                                                <div class="info-row">
+                                                    <span class="info-label">Телефон:</span>
+                                                    <span class="info-value">{{ order.phone }}</span>
+                                                </div>
+                                            {% endif %}
+                                            <div class="info-row">
+                                                <span class="info-label">Маршрут:</span>
+                                                <span class="info-value">
+                                                    {{ order.from_city }} <i class="bi bi-arrow-right mx-1"></i> {{ order.to_city }}
+                                                </span>
+                                            </div>
+                                            <div class="info-row">
+                                                <span class="info-label">Вес:</span>
+                                                <span class="info-value">{{ order.cargo_weight|default:"—" }} кг</span>
+                                            </div>
+                                            <div class="info-row">
+                                                <span class="info-label">Тип груза:</span>
+                                                <span class="info-value">
+                                                    {% if order.cargo_type_choice %}
+                                                        {{ order.cargo_type_choice.name }}
+                                                        <span class="badge bg-secondary ms-1">x{{ order.cargo_type_choice.coefficient }}</span>
+                                                    {% else %}
+                                                        {{ order.cargo_type|default:"—" }}
+                                                    {% endif %}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="order-status">
+                                            {% if order.status == 'new' %}
+                                                <span class="status-badge status-new">
+                                                    <i class="bi bi-clock"></i> Новый
+                                                </span>
+                                            {% elif order.status == 'in_progress' %}
+                                                <span class="status-badge status-progress">
+                                                    <i class="bi bi-gear"></i> В обработке
+                                                </span>
+                                            {% elif order.status == 'completed' %}
+                                                <span class="status-badge status-completed">
+                                                    <i class="bi bi-check-circle"></i> Выполнен
+                                                </span>
+                                            {% elif order.status == 'cancelled' %}
+                                                <span class="status-badge status-cancelled">
+                                                    <i class="bi bi-x-circle"></i> Отменен
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="order-footer">
+                                        <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-primary btn-sm">
+                                            <i class="bi bi-eye me-1"></i> Подробнее
+                                        </a>
+                                        
+                                        {% if is_admin %}
+                                            <form method="post" action="{% url 'order_delete' order.id %}" 
+                                                  style="display: inline;" 
+                                                  onsubmit="return confirm('Удалить заказ #{{ order.id }} от {{ order.name }}? Это действие нельзя отменить.');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-outline-danger btn-sm ms-2">
+                                                    <i class="bi bi-trash me-1"></i> Удалить
+                                                </button>
+                                            </form>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="empty-state text-center py-5">
+                            <i class="bi bi-inbox display-1 text-white-50"></i>
+                            <h4 class="text-white mt-3">Пока нет заказов</h4>
+                            <p class="text-white-50 mb-4">
+                                {% if is_admin %}
+                                    В системе пока нет ни одного заказа
+                                {% else %}
+                                    Оформите заказ, и он появится здесь
+                                {% endif %}
+                            </p>
+                            <a href="{% url 'order' %}" class="btn btn-primary btn-lg">
+                                <i class="bi bi-plus-circle me-2"></i>Создать заказ
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Анимация при скролле */
+.fade-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.fade-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Боковое меню */
+.profile-sidebar {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.sidebar-user {
+    text-align: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.user-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #333, #1a1a1a);
+    border: 2px solid #444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.user-avatar span {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.user-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+}
+
+.user-email {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.sidebar-menu {
+    padding: 0.5rem 0;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.8rem 1.2rem;
+    color: #cccccc;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.menu-item i {
+    width: 20px;
+}
+
+.menu-item:hover {
+    background: #0d0d0d;
+    color: #ffffff;
+}
+
+.menu-item.active {
+    background: #0d0d0d;
+    color: #ffffff;
+    border-left: 3px solid #ffffff;
+}
+
+.menu-item.logout {
+    color: #e74c3c;
+}
+
+.menu-item.logout:hover {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+}
+
+/* Карточка администратора */
+.admin-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.admin-header {
+    background: #0d0d0d;
+    padding: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.admin-header i {
+    margin-right: 8px;
+}
+
+.admin-body {
+    padding: 1rem;
+}
+
+/* Основная карточка заказов */
+.orders-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.card-header-custom {
+    background: #0d0d0d;
+    padding: 1rem 1.2rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.card-header-custom i {
+    margin-right: 8px;
+}
+
+.card-body-custom {
+    padding: 1.2rem;
+}
+
+/* Карточка заказа */
+.order-card {
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.order-card:hover {
+    border-color: #444;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    background: #121212;
+    border-bottom: 1px solid #2a2a2a;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.order-number {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.order-number i {
+    margin-right: 5px;
+}
+
+.order-date {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.order-date i {
+    margin-right: 5px;
+}
+
+.order-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 1rem 1.2rem;
+}
+
+.order-info {
+    flex: 2;
+}
+
+.info-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.info-label {
+    min-width: 80px;
+    color: #888;
+}
+
+.info-value {
+    color: #cccccc;
+}
+
+.info-value i {
+    color: #888;
+    font-size: 0.7rem;
+}
+
+.order-status {
+    flex: 1;
+    min-width: 120px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-new {
+    background: rgba(52, 152, 219, 0.15);
+    color: #3498db;
+}
+
+.status-progress {
+    background: rgba(241, 196, 15, 0.15);
+    color: #f1c40f;
+}
+
+.status-completed {
+    background: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+}
+
+.status-cancelled {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+}
+
+.order-footer {
+    padding: 0.8rem 1.2rem;
+    border-top: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-outline-primary {
+    border-color: #444;
+    color: #cccccc;
+}
+
+.btn-outline-primary:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+    background: transparent;
+}
+
+.btn-outline-danger {
+    border-color: #444;
+    color: #e74c3c;
+}
+
+.btn-outline-danger:hover {
+    border-color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+}
+
+.btn-primary {
+    background: #ffffff;
+    color: #0a0a0a;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #e0e0e0;
+}
+
+/* Пустое состояние */
+.empty-state i {
+    opacity: 0.5;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .order-body {
+        flex-direction: column;
+    }
+    
+    .order-status {
+        justify-content: flex-start;
+    }
+    
+    .info-row {
+        flex-direction: column;
+        gap: 3px;
+    }
+    
+    .info-label {
+        min-width: auto;
+    }
+    
+    .user-avatar {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .user-avatar span {
+        font-size: 1.5rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -30px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.fade-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
+    
+    setTimeout(() => {
+        document.querySelectorAll('.fade-on-scroll').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 50) {
+                el.classList.add('visible');
+            }
+        });
+    }, 100);
+});
+</script>
+{% endblock %}

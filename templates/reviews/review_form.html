@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Оставить отзыв {% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 class="mb-4 text-center text-white">Оставить отзыв</h1>
+        
+        <div class="card shadow">
+            <div class="card-header bg-primary">
+                <h5 class="card-title mb-0 text-white">Форма обратной связи</h5>
+            </div>
+            <div class="card-body p-4">
+                
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.author_name.id_for_label }}" class="form-label fw-bold text-white">
+                            {{ form.author_name.label }} *
+                        </label>
+                        {{ form.author_name }}
+                        {% if form.author_name.errors %}
+                            <div class="text-danger small">{{ form.author_name.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.author_email.id_for_label }}" class="form-label fw-bold text-white">
+                            {{ form.author_email.label }}
+                        </label>
+                        {{ form.author_email }}
+                        {% if form.author_email.errors %}
+                            <div class="text-danger small">{{ form.author_email.errors }}</div>
+                        {% else %}
+                            <div class="form-text">Для получения уведомлений об ответе</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.service.id_for_label }}" class="form-label fw-bold text-white">
+                            {{ form.service.label }}
+                        </label>
+                        {{ form.service }}
+                        {% if form.service.errors %}
+                            <div class="text-danger small">{{ form.service.errors }}</div>
+                        {% else %}
+                            <div class="form-text">Выберите услугу, которой воспользовались</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-white">{{ form.rating.label }} *</label>
+                        <div class="rating-stars">
+                            {% for radio in form.rating %}
+                                <div class="form-check form-check-inline">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label text-white" for="{{ radio.id_for_label }}">
+                                        {% for i in "12345"|make_list %}
+                                            {% if forloop.counter <= radio.data.value %}
+                                                ★
+                                            {% else %}
+                                                ☆
+                                            {% endif %}
+                                        {% endfor %}
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        {% if form.rating.errors %}
+                            <div class="text-danger small">{{ form.rating.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.title.id_for_label }}" class="form-label fw-bold text-white">
+                            {{ form.title.label }}
+                        </label>
+                        {{ form.title }}
+                        {% if form.title.errors %}
+                            <div class="text-danger small">{{ form.title.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.content.id_for_label }}" class="form-label fw-bold text-white">
+                            {{ form.content.label }} *
+                        </label>
+                        {{ form.content }}
+                        {% if form.content.errors %}
+                            <div class="text-danger small">{{ form.content.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.pros.id_for_label }}" class="form-label fw-bold text-white">
+                            {{ form.pros.label }}
+                        </label>
+                        {{ form.pros }}
+                        {% if form.pros.errors %}
+                            <div class="text-danger small">{{ form.pros.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.cons.id_for_label }}" class="form-label fw-bold text-white">
+                            {{ form.cons.label }}
+                        </label>
+                        {{ form.cons }}
+                        {% if form.cons.errors %}
+                            <div class="text-danger small">{{ form.cons.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="bi bi-send me-2"></i>Отправить отзыв
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.rating-stars .form-check {
+    padding-left: 0;
+}
+.rating-stars .form-check-input {
+    display: none;
+}
+.rating-stars .form-check-label {
+    font-size: 1.6rem;
+    color: #555;
+    cursor: pointer;
+    padding: 0 3px;
+}
+.rating-stars .form-check-input:checked + .form-check-label {
+    color: #ffffff;
+}
+</style>
+{% endblock %}
